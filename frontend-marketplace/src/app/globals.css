@@ -1,57 +1,76 @@
 @import "tailwindcss";
 
 :root {
-  --background: #050505;
-  --foreground: #ffffff;
-  --primary: #7c4dff;
-  --secondary: #1e1e2e;
-  --accent: #ff4081;
+  --paper: #f4f0e8;
+  --paper-elevated: #fbf9f4;
+  --paper-inset: #eae4d7;
+  --ink: #141413;
+  --ink-muted: #5e5950;
+  --rule: #d5cdbe;
+  --rule-strong: #141413;
+  --vermilion: #b84a27;
+  --vermilion-hover: #96381b;
+  --emerald: #1b4332;
+  --shadow-color: #141413;
+}
+
+[data-theme="dark"] {
+  --paper: #111110;
+  --paper-elevated: #181816;
+  --paper-inset: #1f1e1b;
+  --ink: #ede8dc;
+  --ink-muted: #9e978b;
+  --rule: #2e2c28;
+  --rule-strong: #ede8dc;
+  --vermilion: #d96b27;
+  --vermilion-hover: #e87c39;
+  --emerald: #4fb483;
+  --shadow-color: #000000;
 }
 
 body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans), sans-serif;
+  background-image:
+    radial-gradient(circle at 88% 8%, rgba(184, 74, 39, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 12% 72%, rgba(27, 67, 50, 0.05) 0%, transparent 45%);
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.glass {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
+.font-display {
+  font-family: var(--font-display), Georgia, serif;
 }
 
-.gradient-text {
-  background: linear-gradient(45deg, var(--primary), var(--accent));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+.font-mono-tabular {
+  font-family: var(--font-mono), monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.5rem;
-  background-color: #4f46e5;
-  color: #ffffff;
-  font-weight: 600;
-  border-radius: 0.75rem;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  cursor: pointer;
+@keyframes editorialReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.btn-primary:hover {
-  background-color: #4338ca;
-  transform: scale(1.05);
+.reveal-up {
+  animation: editorialReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.btn-primary:active {
-  transform: scale(0.95);
+.reveal-delay-1 {
+  animation-delay: 0.08s;
 }
 
-.auction-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 2rem;
+.reveal-delay-2 {
+  animation-delay: 0.16s;
+}
+
+.reveal-delay-3 {
+  animation-delay: 0.24s;
 }

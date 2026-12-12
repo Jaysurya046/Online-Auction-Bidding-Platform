@@ -148,6 +148,9 @@ USE_TZ = True
 STATIC_URL = 'static/'
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
+# Consistent primary key type across Django 5.x (Python 3.11) and 6.x
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
 # Production security headers when DEBUG=False
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

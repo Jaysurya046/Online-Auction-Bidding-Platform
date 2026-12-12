@@ -1,0 +1,16 @@
+services:
+  backend:
+    image: ${BACKEND_IMAGE:-ghcr.io/jaysurya046/online-auction-bidding-platform-backend:latest}
+    build: !reset null
+
+  bid-worker:
+    image: ${BACKEND_IMAGE:-ghcr.io/jaysurya046/online-auction-bidding-platform-backend:latest}
+    build: !reset null
+
+  settlement-worker:
+    image: ${BACKEND_IMAGE:-ghcr.io/jaysurya046/online-auction-bidding-platform-backend:latest}
+    build: !reset null
+
+  realtime:
+    image: ${REALTIME_IMAGE:-ghcr.io/jaysurya046/online-auction-bidding-platform-realtime:latest}
+    build: !reset null

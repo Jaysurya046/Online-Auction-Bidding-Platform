@@ -1,0 +1,12 @@
+{
+  "name": "auction-loadtest",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "loadtest": "node concurrent_bids.js"
+  },
+  "dependencies": {
+    "jsonwebtoken": "^9.0.2",
+    "socket.io-client": "^4.8.1"
+  }
+}
